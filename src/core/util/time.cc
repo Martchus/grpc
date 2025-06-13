@@ -147,8 +147,12 @@ int64_t TimespanToMillisRoundDown(gpr_timespec ts) {
 
 }  // namespace
 
-thread_local Timestamp::Source* Timestamp::thread_local_time_source_{
+thread_local Timestamp::Source* Timestamp::thread_local_time_source_var_{
     NoDestructSingleton<GprNowTimeSource>::Get()};
+
+Timestamp::Source*& Timestamp::thread_local_time_source_() {
+  return thread_local_time_source_var_;
+}
 
 Timestamp ScopedTimeCache::Now() {
   if (!cached_time_.has_value()) {
