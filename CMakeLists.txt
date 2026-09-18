@@ -2124,20 +2124,22 @@ set_target_properties(gpr PROPERTIES
   SOVERSION ${gRPC_CORE_SOVERSION}
 )
 
-if(WIN32 AND MSVC)
-  set_target_properties(gpr PROPERTIES COMPILE_PDB_NAME "gpr"
-    COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
-  )
+if(WIN32)
   if(BUILD_SHARED_LIBS)
     target_compile_definitions(gpr
     PRIVATE
       "GPR_DLL_EXPORTS"
     )
   endif()
-  if(gRPC_INSTALL)
-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/gpr.pdb
-      DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+  if(MSVC)
+    set_target_properties(gpr PROPERTIES COMPILE_PDB_NAME "gpr"
+      COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
     )
+    if(gRPC_INSTALL)
+      install(FILES ${CMAKE_CURRENT_BINARY_DIR}/gpr.pdb
+        DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+      )
+    endif()
   endif()
 endif()
 
@@ -3157,10 +3159,7 @@ set_target_properties(grpc PROPERTIES
   SOVERSION ${gRPC_CORE_SOVERSION}
 )
 
-if(WIN32 AND MSVC)
-  set_target_properties(grpc PROPERTIES COMPILE_PDB_NAME "grpc"
-    COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
-  )
+if(WIN32)
   if(BUILD_SHARED_LIBS)
     target_compile_definitions(grpc
     PRIVATE
@@ -3168,10 +3167,15 @@ if(WIN32 AND MSVC)
       "GPR_DLL_IMPORTS"
     )
   endif()
-  if(gRPC_INSTALL)
-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/grpc.pdb
-      DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+  if(MSVC)
+    set_target_properties(grpc PROPERTIES COMPILE_PDB_NAME "grpc"
+      COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
     )
+    if(gRPC_INSTALL)
+      install(FILES ${CMAKE_CURRENT_BINARY_DIR}/grpc.pdb
+        DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+      )
+    endif()
   endif()
 endif()
 
@@ -3900,10 +3904,7 @@ set_target_properties(grpc_unsecure PROPERTIES
   SOVERSION ${gRPC_CORE_SOVERSION}
 )
 
-if(WIN32 AND MSVC)
-  set_target_properties(grpc_unsecure PROPERTIES COMPILE_PDB_NAME "grpc_unsecure"
-    COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
-  )
+if(WIN32)
   if(BUILD_SHARED_LIBS)
     target_compile_definitions(grpc_unsecure
     PRIVATE
@@ -3911,10 +3912,15 @@ if(WIN32 AND MSVC)
       "GPR_DLL_IMPORTS"
     )
   endif()
-  if(gRPC_INSTALL)
-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/grpc_unsecure.pdb
-      DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+  if(MSVC)
+    set_target_properties(grpc_unsecure PROPERTIES COMPILE_PDB_NAME "grpc_unsecure"
+      COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
     )
+    if(gRPC_INSTALL)
+      install(FILES ${CMAKE_CURRENT_BINARY_DIR}/grpc_unsecure.pdb
+        DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+      )
+    endif()
   endif()
 endif()
 
@@ -3931,6 +3937,7 @@ target_include_directories(grpc_unsecure
     ${_gRPC_XXHASH_INCLUDE_DIR}
     ${_gRPC_ZLIB_INCLUDE_DIR}
 )
+find_package(OpenSSL REQUIRED)
 target_link_libraries(grpc_unsecure
   ${_gRPC_ALLTARGETS_LIBRARIES}
   upb_textformat_lib
@@ -3954,6 +3961,8 @@ target_link_libraries(grpc_unsecure
   ${_gRPC_CARES_LIBRARIES}
   gpr
   ${_gRPC_ADDRESS_SORTING_LIBRARIES}
+  grpc
+  OpenSSL::SSL
 )
 if(_gRPC_PLATFORM_IOS OR _gRPC_PLATFORM_MAC)
   target_link_libraries(grpc_unsecure "-framework CoreFoundation")
@@ -5011,10 +5020,7 @@ set_target_properties(grpc++ PROPERTIES
   SOVERSION ${gRPC_CPP_SOVERSION}
 )
 
-if(WIN32 AND MSVC)
-  set_target_properties(grpc++ PROPERTIES COMPILE_PDB_NAME "grpc++"
-    COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
-  )
+if(WIN32)
   if(BUILD_SHARED_LIBS)
     target_compile_definitions(grpc++
     PRIVATE
@@ -5023,10 +5029,15 @@ if(WIN32 AND MSVC)
       "GRPC_DLL_IMPORTS"
     )
   endif()
-  if(gRPC_INSTALL)
-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/grpc++.pdb
-      DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+  if(MSVC)
+    set_target_properties(grpc++ PROPERTIES COMPILE_PDB_NAME "grpc++"
+      COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
     )
+    if(gRPC_INSTALL)
+      install(FILES ${CMAKE_CURRENT_BINARY_DIR}/grpc++.pdb
+        DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+      )
+    endif()
   endif()
 endif()
 
@@ -5760,10 +5771,7 @@ set_target_properties(grpc++_unsecure PROPERTIES
   SOVERSION ${gRPC_CPP_SOVERSION}
 )
 
-if(WIN32 AND MSVC)
-  set_target_properties(grpc++_unsecure PROPERTIES COMPILE_PDB_NAME "grpc++_unsecure"
-    COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
-  )
+if(WIN32)
   if(BUILD_SHARED_LIBS)
     target_compile_definitions(grpc++_unsecure
     PRIVATE
@@ -5772,10 +5780,15 @@ if(WIN32 AND MSVC)
       "GRPC_DLL_IMPORTS"
     )
   endif()
-  if(gRPC_INSTALL)
-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/grpc++_unsecure.pdb
-      DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+  if(MSVC)
+    set_target_properties(grpc++_unsecure PROPERTIES COMPILE_PDB_NAME "grpc++_unsecure"
+      COMPILE_PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
     )
+    if(gRPC_INSTALL)
+      install(FILES ${CMAKE_CURRENT_BINARY_DIR}/grpc++_unsecure.pdb
+        DESTINATION ${gRPC_INSTALL_LIBDIR} OPTIONAL
+      )
+    endif()
   endif()
 endif()
 
